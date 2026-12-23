@@ -1,0 +1,4 @@
+- insert:
+    - id: dsh-account-monitor
+      name: dsh-account-monitor
+      config: {}

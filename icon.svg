@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>DSH Account Monitor</title>
+  <defs>
+    <linearGradient id="bg" x1="14" y1="8" x2="114" y2="120" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#19aa88"/>
+      <stop offset="1" stop-color="#075347"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#ccf6e7"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#ffffff" stop-opacity=".22"/>
+      <stop offset=".55" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="30" fill="url(#bg)"/>
+  <rect x="4.75" y="4.75" width="118.5" height="118.5" rx="29.25" fill="none" stroke="#c6fff0" stroke-opacity=".24" stroke-width="1.5"/>
+  <rect x="12" y="12" width="104" height="56" rx="24" fill="url(#sheen)"/>
+  <circle cx="100" cy="29" r="5" fill="#b9ffe6" opacity=".9"/>
+  <g fill="url(#bar)">
+    <rect x="27" y="70" width="16" height="31" rx="8" opacity=".72"/>
+    <rect x="51" y="52" width="16" height="49" rx="8" opacity=".88"/>
+    <rect x="75" y="32" width="16" height="69" rx="8"/>
+  </g>
+  <path d="M26 108h61" stroke="#d7fff2" stroke-opacity=".5" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

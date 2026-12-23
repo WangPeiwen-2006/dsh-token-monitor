@@ -1,0 +1,72 @@
+{
+  "name": "dsh-account-monitor",
+  "version": "2.0.0",
+  "description": "A polished, read-only DeepSeek Harness account monitor: token usage, peak/off-peak cost estimates, API balance, tool insights, and a bilingual standalone dashboard.",
+  "type": "module",
+  "license": "MIT",
+  "author": "DSH Account Monitor contributors",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/WangPeiwen-2006/dsh-account-monitor.git"
+  },
+  "homepage": "https://github.com/WangPeiwen-2006/dsh-account-monitor#readme",
+  "bugs": {
+    "url": "https://github.com/WangPeiwen-2006/dsh-account-monitor/issues"
+  },
+  "keywords": [
+    "deepseek",
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "account-monitor",
+    "token-usage",
+    "observability",
+    "cost-tracking"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "src",
+    "public",
+    "scripts",
+    "docs",
+    "config.example.json",
+    "README.md",
+    "README.zh-CN.md",
+    "start-monitor.cmd",
+    "stop-monitor.cmd"
+  ],
+  "engines": {
+    "node": ">=24",
+    "dsh": "^0.3.0-rc.4"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  },
+  "scripts": {
+    "start": "node src/cli.mjs",
+    "demo": "node scripts/demo.mjs",
+    "test": "node --test test/monitor.test.mjs test/plugin.test.mjs"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

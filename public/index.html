@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Account Monitor for DeepSeek Harness — a local-first dashboard for tokens, cost, API balance, tools and sessions.">
+  <meta name="theme-color" content="#f3f5f0">
+  <title>Account Monitor for DeepSeek Harness</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="/" aria-label="Account Monitor home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><rect x="7" y="17" width="4" height="8" rx="2"/><rect x="14" y="11" width="4" height="14" rx="2"/><rect x="21" y="6" width="4" height="19" rx="2"/></svg>
+        </span>
+        <span class="brand-copy">
+          <strong>Account Monitor</strong>
+          <small>for DeepSeek Harness</small>
+        </span>
+      </a>
+      <div class="top-actions">
+        <span id="connection" class="status-pill status-wait"><i></i><span>Connecting…</span></span>
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle theme" title="Toggle theme"></button>
+        <button id="langToggle" class="icon-btn lang-btn" type="button" aria-label="Switch language" title="Switch language">EN</button>
+        <button id="refreshNow" class="btn btn-primary" type="button">
+          <svg class="btn-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.6-4.6L4 8m0 0V3m0 5h5M4 13a8 8 0 0 0 14.6 4.6L20 16m0 0v5m0-5h-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span id="refreshLabel">Refresh</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-mark"></span><span id="eyebrowCopy">LOCAL-FIRST OBSERVABILITY</span></p>
+        <h1 id="heroTitle"></h1>
+        <p class="hero-sub" id="heroSub">—</p>
+      </div>
+      <div class="range-box">
+        <div class="segment" id="rangeButtons" role="group" aria-label="Time range">
+          <button type="button" data-range="1h">1h</button>
+          <button type="button" data-range="today" class="active">Today</button>
+          <button type="button" data-range="24h">24h</button>
+          <button type="button" data-range="7d">7d</button>
+          <button type="button" data-range="all">All</button>
+        </div>
+        <div class="range-note"><span id="rangeLabel">—</span><span id="tzLabel">UTC+08:00</span></div>
+      </div>
+    </section>
+
+    <section id="alerts" class="alerts" aria-live="polite" aria-label="Alerts"></section>
+
+    <section class="kpi-grid" id="kpis" aria-label="Key metrics"></section>
+
+    <section class="bento">
+      <article class="card span-7" id="tokenCard"></article>
+      <article class="card balance-card span-5" id="balanceCard"></article>
+      <article class="card span-12" id="chartCard"></article>
+      <article class="card span-12" id="sessionsCard"></article>
+      <article class="card span-7" id="toolsCard"></article>
+      <article class="card span-5" id="modelsCard"></article>
+      <article class="card span-12" id="compositionCard"></article>
+      <article class="card span-12" id="eventsCard"></article>
+      <article class="card health-card span-12" id="healthCard"></article>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-brand"><span class="brand-mark small" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><rect x="7" y="17" width="4" height="8" rx="2"/><rect x="14" y="11" width="4" height="14" rx="2"/><rect x="21" y="6" width="4" height="19" rx="2"/></svg></span><span>Account Monitor <small>· v2.0.0</small></span></div>
+      <p id="footerCopy"></p>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
