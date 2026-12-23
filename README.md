@@ -4,15 +4,19 @@
 
 **Every token, every tool call — accounted for.**
 
-A local-first, read-only usage and cost dashboard for DeepSeek Harness — delivered as a DSH sidebar plugin **and** a standalone responsive web app.
+**A local-first, read-only token usage, cache, tool-call, cost-estimate and API-balance dashboard for DeepSeek Harness (DSH)** — delivered as a DSH sidebar plugin **and** a standalone responsive web app.
 
-[中文说明](README.zh-CN.md) · [Data & accuracy notes](docs/DATA-PROVENANCE.md) · [MIT License](LICENSE)
+[中文说明](README.zh-CN.md) · [New here? Read the introduction and scope](docs/INTRO.md) · [Data & accuracy notes](docs/DATA-PROVENANCE.md) · [MIT License](LICENSE)
 
 </div>
 
 ![Account Monitor dashboard — light theme, synthetic demo data](docs/assets/dashboard-light.png)
 
 > All numbers, sessions, balances and events in the screenshots are synthetic demo data produced by `npm run demo`. No real API key, real balance or private conversation is shown.
+
+> **First time here, or using an API key someone shared with you?** Read [what Account Monitor is, how the token accounting works, and where it does not apply](docs/INTRO.md). In short: it reads **local DSH logs only**; it is not a provider account-wide ledger, and it cannot split one shared key's usage per person. Balance is the wallet attached to that key, not your personal spend; cost is a price-table estimate, not an official charge.
+
+**Useful search terms:** DeepSeek Harness plugin, DSH token usage monitor, cache read and context compaction, session and tool-call analytics, API balance dashboard, peak/off-peak cost estimator, shared API key local observability.
 
 ## Why Account Monitor?
 
@@ -40,6 +44,7 @@ Account Monitor is a **local log observatory**, not a connection to your provide
 - **It is not an account-wide total and not an official bill.** Sessions deleted from disk, other DSH profiles or machines, other clients using the same DeepSeek account, and provider-side adjustments cannot be seen in local logs. The DeepSeek platform usage page may therefore show a different total.
 - **Cost is an estimate.** It multiplies recorded tokens by the price table in config, including peak/off-peak periods. Discounts, grants, holidays, retries billed differently, rounding and price-table changes are not guaranteed to match the provider invoice.
 - **Balance is different from usage.** The optional balance card calls the official API and shows the provider's current account balance; it is not derived from local tokens.
+- **Key ownership does not change local token accounting.** If someone shared a key with you and your DSH persists usage locally, Account Monitor can still summarize *your DSH usage on this machine*. It cannot see consumption by other clients, other computers or other people using the same key, and a shared balance may include their spending.
 
 The dashboard says this in its KPI label (“Tokens in local logs”), card description and footer. See [docs/DATA-PROVENANCE.md](docs/DATA-PROVENANCE.md) for the precise formulas and cross-check method.
 
@@ -152,6 +157,7 @@ Copy [`config.example.json`](config.example.json) to `config.json` in the direct
 
 - The balance card is **optional**. Start with `--no-balance` or set `disableBalance: true` to run fully offline.
 - When enabled, the service looks for the configured environment variable and then DSH's local credentials file (`~/.dsh/.credentials.yaml`). It uses the key only in a local request to the official DeepSeek `/user/balance` endpoint; the key is never included in API responses, dashboard HTML, logs or exports.
+- For someone else's shared key, a restricted key or a third-party relay without DeepSeek's official balance API, the balance poll may fail or mean something different. Local log analytics still work; use `--no-balance` to disable the request. See [the introduction and scope](docs/INTRO.md) for details.
 - The collector reads DSH logs only. It does not write to session files, never calls a model to produce monitoring data and never sends messages to a session.
 - The HTTP API is intended for the local machine only. Do not expose port 18765 to a network or put it behind a public reverse proxy. The DSH plugin bridge is protected by DSH's own authentication; the standalone port has no authentication and binds to loopback for that reason.
 - Before committing, keep `data/`, `config.json`, `.monitor-config.json`, `*.log` and `*.pid` out of version control. The included `.gitignore` does this. Never upload actual database files or screenshots containing real balances, API keys or private conversation titles.

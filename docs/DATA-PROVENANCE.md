@@ -78,6 +78,15 @@ When enabled, the balance poller reads the API key configured for DSH (the confi
 
 Disable it with `--no-balance` or `disableBalance: true` for fully offline operation. A failed balance request never fabricates a number; it surfaces a stale/error state.
 
+### Shared keys and delegated API access
+
+Usage accounting and balance lookup have different scopes when the API key is shared or borrowed:
+
+- Token counts come from **your local DSH session logs**. They do not depend on who owns or pays for the key, as long as the configured DSH installation records compatible `usage` fields.
+- The balance endpoint reports the **wallet attached to that key**. On a shared or team key it can include other people's top-ups and consumption, or change as they use the key. It is not a personal bill or an allocation of costs.
+- A third-party relay or custom gateway may not implement DeepSeek's `/user/balance`, or may assign a different meaning to it. Local usage can still work if the gateway's responses lead DSH to persist compatible usage; otherwise fields may be missing. Missing usage is never guessed.
+- Usage from other clients, machines or people using the same key cannot be read from this machine's DSH logs. Use the provider's account ledger for account-wide questions, or disable balance polling with `--no-balance` / `disableBalance: true` if the shared key should not be read by the optional poller.
+
 ## 7. Local storage, privacy and exports
 
 - Session logs are only read. The collector stores an incremental local index in the configured data directory (default `./data/monitor.db`), not copies of whole conversations.

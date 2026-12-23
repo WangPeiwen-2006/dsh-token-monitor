@@ -4,15 +4,19 @@
 
 **每一笔 token，每一次工具调用，都有迹可循。**
 
-面向 DeepSeek Harness 的本地优先、只读用量与成本看板 —— 既是 DSH 右侧栏插件，也是可独立运行的响应式 Web 应用。
+**DeepSeek Harness（DSH）用量监控插件**：面向 DeepSeek 用户的本地优先、只读 token 用量、缓存命中、工具调用、成本估算与 API 余额看板。既是 DSH 右侧栏插件，也是可独立运行的响应式 Web 应用。
 
-[English](README.md) · [数据来源与统计口径](docs/DATA-PROVENANCE.md) · [MIT 许可证](LICENSE)
+[English](README.md) · [新用户：项目介绍与适用范围](docs/INTRO.zh-CN.md) · [数据来源与统计口径](docs/DATA-PROVENANCE.md) · [MIT 许可证](LICENSE)
 
 </div>
 
 ![Account Monitor 看板：浅色主题，合成演示数据](docs/assets/dashboard-light.png)
 
 > 截图中的数值、会话、余额与事件均为 `npm run demo` 生成的虚构数据，不包含真实 API 密钥、真实余额或私人对话。
+
+> **第一次使用，或者 API Key 是别人给你的？** 先读 [Account Monitor 是什么、为什么它能统计 token、哪些场景不适用](docs/INTRO.zh-CN.md)。记住一句话：**它只统计本机 DSH 日志，不接入服务商全账户账单，也不能把同一个共享 Key 的其他人用量按人拆账。** 余额来自该 Key 对应的钱包，不等于你的个人消费；费用是按牌价表估算的，不是官方扣费凭证。
+
+**适合搜索：** DeepSeek Harness 插件 / DSH token 用量统计 / 缓存重读与上下文压缩 / 会话与工具调用监控 / API 余额 / 峰谷价格估算 / 共享 API Key 本地看板。
 
 ## 为什么做这个项目
 
@@ -40,6 +44,7 @@ Account Monitor 是**本机日志观测工具**，不是服务商账单系统的
 - **它不是账户总用量，也不是官方账单。** 已从磁盘删除的会话、其他 profile 或机器、同一账号下其他客户端的用量、服务商侧调整，都无法从本机日志看到。DeepSeek 平台用量页与这里不同是正常的，不能据此断言任何一方“漏算”。
 - **成本是估算。** 按配置中的牌价、峰谷时段和 token 类型相乘得出；优惠、赠金、节假日、计费取整、重试或调价都可能使结果与官方费用不同。
 - **余额与用量是两回事。** 余额卡片显示官方接口返回的钱包余额，而不是由本地 tokens 推算。
+- **Key 是谁的，不改变本地 token 算法。** 即使 API Key 是别人共享给你的，只要你的 DSH 正常把 usage 写进本机日志，Account Monitor 就能统计**你这台电脑上的 DSH 用量**。它无法看到同一 Key 在其他客户端、其他电脑或别人手里的消耗；共享余额也可能包含他人消费。
 
 界面在 KPI 上明确标注“本机日志累计 tokens”，在构成卡片下方与页脚解释上述口径。精确公式、核对方法和差异排查见 [docs/DATA-PROVENANCE.md](docs/DATA-PROVENANCE.md)。
 
@@ -149,6 +154,7 @@ npm run demo
 
 - 余额功能是可选的：`--no-balance` 或 `disableBalance: true` 可全程离线。
 - 开启时，服务依次读取指定环境变量和 DSH 本地凭据文件（默认 `~/.dsh/.credentials.yaml`），密钥只用于本地进程直连 DeepSeek 官方 `/user/balance`，不会出现在 API 响应、页面 HTML、日志或导出中。
+- 如果这是别人共享的 Key、受限 Key，或来自不提供 DeepSeek 官方余额接口的第三方中转站，余额查询可能失败或含义不同。它不影响本地日志统计，也可以用 `--no-balance` 关闭余额请求。详细边界见 [项目介绍与适用范围](docs/INTRO.zh-CN.md)。
 - 采集器只读取会话日志，不写入原始日志，不调用模型来生产监控数据，也不向会话发送消息。
 - 独立端口的 API **没有登录认证**，因此只绑定回环地址。请不要做端口转发或公网反向代理。DSH 插件桥接则经过 DSH 自身登录校验。
 - 提交前确认不要纳入 `data/`、`config.json`、`.env`、`*.db` 或真实截图。`.gitignore` 已排除常见本地文件；不要上传真实数据库或包含真实余额、会话标题的截图。
