@@ -1,6 +1,6 @@
-# DSH Token Monitor
+# DSH Token Monitor — DeepSeek Harness 用量监控
 
-### DeepSeek Harness 用量监控，一眼看懂每一笔 token。
+### 一眼看懂每一笔 token。
 
 **一款本地读取、只读日志、零模型调用的 DeepSeek Harness（DSH）用量看板。** 它把散落在本机会话日志里的数据，整理成一张随时能看懂的仪表盘：**token 用量与四类构成、缓存命中率、上下文压缩开销、工具调用次数与耗时、模型回合、峰谷费用估算，以及当前 API 余额**。既能装进 DSH 右侧栏，也能在浏览器独立打开；支持中文 / 英文、浅色 / 深色，以及从宽屏到手机的响应式布局。
 

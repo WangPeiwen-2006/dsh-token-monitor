@@ -26,9 +26,15 @@ test('DSH bundle manifest and display resources describe the right-sidebar monit
   const patch = fs.readFileSync(path.join(root, 'cordis.patch.yml'), 'utf8')
   assert.match(patch, /id: dsh-account-monitor/)
   assert.match(patch, /name: dsh-account-monitor/)
+  const productTitles = {
+    zh: 'DSH Token Monitor — DeepSeek Harness 用量监控',
+    en: 'DSH Token Monitor — DeepSeek Harness Usage Monitoring',
+  }
   for (const locale of ['zh', 'en']) {
     const meta = JSON.parse(fs.readFileSync(path.join(root, 'locale', `${locale}.json`), 'utf8')).meta
-    assert.ok(meta.title && meta.description)
+    assert.equal(meta.title, productTitles[locale])
+    assert.doesNotMatch(meta.title, /v\d+\.\d+/)
+    assert.ok(meta.description)
   }
   const icon = fs.readFileSync(path.join(root, 'icon.svg'), 'utf8')
   assert.match(icon, /^<svg[^>]+xmlns="http:\/\/www.w3.org\/2000\/svg"/)

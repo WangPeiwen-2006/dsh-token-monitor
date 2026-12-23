@@ -320,7 +320,8 @@ test('HTTP API serves dashboard, snapshot, filters, exports and refresh without 
   try {
     const page = await fetch(`${base}/`)
     assert.equal(page.status, 200)
-    assert.match(await page.text(), /DSH Token Monitor/)
+    const indexHtml = await page.text()
+    assert.match(indexHtml, /<title>DSH Token Monitor — DeepSeek Harness 用量监控<\/title>/)
     assert.match(page.headers.get('content-security-policy'), /script-src 'self'/)
     const query = `from=${fixture.base - 5000}&to=${now + 5000}&offsetMinutes=480`
     const snapRes = await fetch(`${base}/api/snapshot?${query}`)

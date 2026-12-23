@@ -13,7 +13,7 @@ const storage = {
 
 const DICTS = {
   zh: {
-    docTitle: 'DSH Token Monitor · DeepSeek Harness 用量与成本',
+  docTitle: 'DSH Token Monitor — DeepSeek Harness 用量监控',
     skip: '跳到主要内容',
     refresh: '立即刷新', refreshing: '刷新中…', refreshed: '已重新扫描日志并刷新余额', refreshFailed: '刷新失败：{error}',
     live: '实时', connecting: '连接中…', disconnected: '连接断开 · 正在重试',
@@ -46,7 +46,7 @@ const DICTS = {
     agoNow: '刚刚', agoSeconds: '{n} 秒前', agoMinutes: '{n} 分钟前', agoHours: '{n} 小时前', agoDays: '{n} 天前', noValue: '—',
   },
   en: {
-    docTitle: 'DSH Token Monitor · Usage & cost for DeepSeek Harness',
+  docTitle: 'DSH Token Monitor — DeepSeek Harness Usage Monitoring',
     skip: 'Skip to main content',
     refresh: 'Refresh', refreshing: 'Refreshing…', refreshed: 'Logs rescanned and balance refreshed', refreshFailed: 'Refresh failed: {error}',
     live: 'Live', connecting: 'Connecting…', disconnected: 'Connection lost · retrying',

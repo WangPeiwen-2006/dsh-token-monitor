@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "DSH Token Monitor",
+  "title": "DSH Token Monitor — DeepSeek Harness Usage Monitoring",
     "description": "See every token clearly: local DeepSeek Harness usage, cache hits, context compaction, tool calls and peak/off-peak cost estimates in one polished dashboard. A read-only DSH sidebar plugin with an optional API balance card — no model calls, no conversation uploads, and your key never leaves this machine."
   }
 }
