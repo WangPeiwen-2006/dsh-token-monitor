@@ -6,7 +6,17 @@
 
 **无需上传对话，不调用模型，不修改会话；API Key 不会出现在页面、日志或导出文件里。**
 
-[![DSH sidebar plugin](https://img.shields.io/badge/DSH-sidebar%20plugin-0B7A5C?style=flat-square)](#安装为-dsh-插件)
+## 立即安装到 DSH
+
+在 DSH 里打开 **插件 → 添加插件**，把下面这个 GitHub 地址粘贴进输入框，点击 **安装**，然后启用 **DSH Token Monitor**：
+
+```text
+https://github.com/WangPeiwen-2006/dsh-token-monitor
+```
+
+不需要先克隆仓库。装好后，从任意会话右侧栏顶部的 **＋** 打开面板，也可以点击插件管理页的 **DSH Token Monitor** 卡片打开。首次安装需要联网下载仓库。该 GitHub 地址直装已在 Windows DSH Desktop `0.3.0-rc.5`（Node 24）中用 DSH 自带的插件管理器完成隔离验证。
+
+[![Install from GitHub](https://img.shields.io/badge/DSH-Add%20plugin%20from%20GitHub-0B7A5C?style=flat-square)](#立即安装到-dsh)
 [![Local-first & read-only](https://img.shields.io/badge/local--first-read--only-2563EB?style=flat-square)](#先看这里数字代表什么)
 [![Zero model calls](https://img.shields.io/badge/model%20calls-zero-7C3AED?style=flat-square)](#先看这里数字代表什么)
 [![Bilingual UI](https://img.shields.io/badge/UI-中文%20%7C%20English-D97706?style=flat-square)](README.md#english)
@@ -95,18 +105,16 @@ DSH Token Monitor 是**本机日志观测工具**，不是服务商账单系统�
 - `.cmd` / `.ps1` 辅助脚本仅适用于 Windows；其他系统直接运行 `node src/cli.mjs`。
 - DSH 插件 API 仍处在 1.0 之前。未来版本若有变化，欢迎带 DSH 版本和截图提 issue。
 
-## 安装为 DSH 插件
+## 备用安装方式：本地目录
 
-1. 克隆仓库：
+**日常使用请优先用上面的 GitHub 地址直装。** 需要离线保存或参与开发时，可以克隆仓库，然后在 DSH 的 **插件 → 添加插件** 中粘贴克隆目录的绝对路径：
 
-   ```bash
-   git clone https://github.com/WangPeiwen-2006/dsh-token-monitor.git
-   cd dsh-token-monitor
-   ```
+```bash
+git clone https://github.com/WangPeiwen-2006/dsh-token-monitor.git
+# 然后在 DSH 的“添加插件”输入框中粘贴 dsh-token-monitor 文件夹的绝对路径
+```
 
-2. 在 DSH Desktop 的插件管理中使用本地/link bundle 安装方式选择克隆目录。当前桌面版会把该目录链接进 profile 的依赖与 bundle 列表；插件入口就是包根目录，清单通过 `cordis.patch.yml` 注入 Host 插件、右侧栏 Client、图标和双语文案。对外产品名已统一为 **DSH Token Monitor**；内部包 ID 仍是 `dsh-account-monitor`，用于兼容已安装的本地链接，无需重装。
-3. 启用 **DSH Token Monitor**。在任意会话右侧栏顶部的“＋”菜单里打开它；也可以从插件管理页的插件卡片打开。如果从旧本地包升级且标签仍然打开，修复本地链接后重启一次 DSH。
-4. Host 桥接默认连接 `http://127.0.0.1:18765`，需要时会用 DSH 自带的 Node 运行时拉起本地监控服务。独立看板也一直可以在这个地址访问。
+安装完成后启用 **DSH Token Monitor**。在任意会话右侧栏顶部的“＋”菜单里打开它；也可以从插件管理页的插件卡片打开。Host 桥接默认连接 `http://127.0.0.1:18765`，需要时会用 DSH 自带的 Node 运行时拉起本地监控服务。独立看板也一直可以在这个地址访问。
 
 Host 桥接环境变量：
 
@@ -117,7 +125,7 @@ Host 桥接环境变量：
 
 插件只负责右侧栏 UI 与同源桥接。禁用插件不会删除 DSH 原始会话日志或监控数据库；如需停止后台服务，在 Windows 可运行 `stop-monitor.cmd`。
 
-> **尚未发布到 npm 或 DSH 社区市场。** 目前以 GitHub 仓库为准，发布前请不要执行 `npm install dsh-account-monitor`。
+> **尚未发布到 npm 或 DSH 社区市场。** 目前以 GitHub 仓库为准；请在 DSH 的“添加插件”里输入上方 GitHub 地址，或使用本地克隆目录。
 
 ## 独立运行
 

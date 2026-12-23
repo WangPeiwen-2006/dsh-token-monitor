@@ -26,6 +26,14 @@ test('DSH bundle manifest and display resources describe the right-sidebar monit
   const patch = fs.readFileSync(path.join(root, 'cordis.patch.yml'), 'utf8')
   assert.match(patch, /id: dsh-account-monitor/)
   assert.match(patch, /name: dsh-account-monitor/)
+  for (const readme of ['README.md', 'README.zh-CN.md']) {
+    const text = fs.readFileSync(path.join(root, readme), 'utf8')
+    const installGuide = text.indexOf('## 立即安装到 DSH')
+    const firstScreenshot = text.indexOf('docs/assets/dashboard-light.png')
+    assert.ok(installGuide > 0 && installGuide < firstScreenshot, `${readme}: install guide must appear before screenshots`)
+    assert.match(text, /```text\nhttps:\/\/github\.com\/WangPeiwen-2006\/dsh-token-monitor\n```/)
+    assert.doesNotMatch(text, /内部包 ID|无需重装|旧链接|旧 GitHub|internal package ID|upgrade compatibility|older local package/i)
+  }
   const productTitles = {
     zh: 'DSH Token Monitor — DeepSeek Harness 用量监控',
     en: 'DSH Token Monitor — DeepSeek Harness Usage Monitoring',

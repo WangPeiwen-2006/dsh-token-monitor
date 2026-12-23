@@ -6,7 +6,17 @@
 
 **无需上传对话，不调用模型，不修改会话；API Key 不会出现在页面、日志或导出文件里。**
 
-[![DSH sidebar plugin](https://img.shields.io/badge/DSH-sidebar%20plugin-0B7A5C?style=flat-square)](#安装为-dsh-插件)
+## 立即安装到 DSH
+
+在 DSH 里打开 **插件 → 添加插件**，把下面这个 GitHub 地址粘贴进输入框，点击 **安装**，然后启用 **DSH Token Monitor**：
+
+```text
+https://github.com/WangPeiwen-2006/dsh-token-monitor
+```
+
+不需要先克隆仓库。装好后，从任意会话右侧栏顶部的 **＋** 打开面板，也可以点击插件管理页的 **DSH Token Monitor** 卡片打开。首次安装需要联网下载仓库。该 GitHub 地址直装已在 Windows DSH Desktop `0.3.0-rc.5`（Node 24）中用 DSH 自带的插件管理器完成隔离验证。
+
+[![Install from GitHub](https://img.shields.io/badge/DSH-Add%20plugin%20from%20GitHub-0B7A5C?style=flat-square)](#立即安装到-dsh)
 [![Local-first & read-only](https://img.shields.io/badge/local--first-read--only-2563EB?style=flat-square)](#先看这里数字代表什么)
 [![Zero model calls](https://img.shields.io/badge/model%20calls-zero-7C3AED?style=flat-square)](#先看这里数字代表什么)
 [![Bilingual UI](https://img.shields.io/badge/UI-中文%20%7C%20English-D97706?style=flat-square)](#english)
@@ -40,6 +50,8 @@
 ## English
 
 **DSH Token Monitor turns DeepSeek Harness's local session logs into one glanceable usage dashboard.** See token composition, cache-hit efficiency, context-compaction spend, tool calls and latency, model turns, peak/off-peak cost estimates and the optional API balance. Use it in the DSH sidebar or standalone in the browser — bilingual, light/dark and responsive. It is local-first and read-only: no conversation uploads, no model calls, no session edits, and no API keys in the UI, logs or exports. Read the [plain-language guide](docs/INTRO.md) for how counting works and where the numbers stop applying.
+
+**Install in DSH:** open **Plugins → Add plugin**, paste `https://github.com/WangPeiwen-2006/dsh-token-monitor`, choose **Install**, then enable **DSH Token Monitor**. No clone is required. This GitHub URL install was verified with DSH's bundled plugin manager on Windows DSH Desktop `0.3.0-rc.5` (Node 24). See [Install as a DSH plugin](#install-as-a-dsh-plugin) for the local-checkout option.
 
 ## Why DSH Token Monitor?
 
@@ -104,16 +116,26 @@ Compatibility notes:
 
 ## Install as a DSH plugin
 
-1. Clone the repository:
+### Recommended: install from GitHub
+
+1. In DSH, open **Plugins → Add plugin**.
+2. Paste this address into the input box and choose **Install**:
+
+   ```text
+   https://github.com/WangPeiwen-2006/dsh-token-monitor
+   ```
+
+3. Enable **DSH Token Monitor**, then open it from the right sidebar **＋** menu or its plugin card. The first installation downloads the repository and needs a network connection.
+
+### Alternative: local directory
+
+For offline use or development, clone the repository and paste the absolute path of the cloned folder into the same **Add plugin** input:
 
    ```bash
    git clone https://github.com/WangPeiwen-2006/dsh-token-monitor.git
-   cd dsh-token-monitor
    ```
 
-2. In DSH Desktop, open the plugin manager and install the cloned folder as a **local/link bundle** (in current desktop builds, the local bundle installer links the directory into the active profile and adds it to the bundle list). The package entry point is the folder itself; its manifest contributes `cordis.patch.yml`, the host plugin, the web client, icon and locale. The internal package ID remains `dsh-account-monitor` for upgrade compatibility, while the product name shown in DSH is **DSH Token Monitor**.
-3. Enable **DSH Token Monitor**. Open it from the right sidebar “+” menu. The panel can also be opened by tapping its plugin card. If it was already open before upgrading from an older local package name, restart DSH once after the link is updated.
-4. The plugin looks for the local monitor service at `http://127.0.0.1:18765` and normally starts it on demand using DSH's bundled Node runtime. The dashboard remains available standalone at that address.
+The plugin looks for the local monitor service at `http://127.0.0.1:18765` and normally starts it on demand using DSH's bundled Node runtime. The dashboard remains available standalone at that address.
 
 Environment overrides for the host bridge:
 
@@ -124,7 +146,7 @@ Environment overrides for the host bridge:
 
 The plugin is a read-only UI over the same local API. Disabling it removes the sidebar surface and host bridge; it does not delete DSH session logs or the monitor database. Stop the background service with `stop-monitor.cmd` on Windows if desired.
 
-> **Not yet on npm or the DSH community marketplace.** The GitHub repository is the source of truth for now. Avoid `npm install dsh-account-monitor` until a published release is announced.
+> **Not yet on npm or the DSH community marketplace.** The GitHub repository is the source of truth: install through the GitHub address above or from a local clone.
 
 ## Run the standalone dashboard
 
