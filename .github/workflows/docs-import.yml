@@ -1,0 +1,24 @@
+name: Publish documentation update
+on:
+  push:
+    paths:
+      - .github/workflows/docs-import.yml
+permissions:
+  contents: write
+jobs:
+  publish-docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack and publish documentation update
+        run: |
+          set -euo pipefail
+          unzip -q dsh-account-monitor-docs-update.zip -d "$RUNNER_TEMP/docs"
+          cp -a "$RUNNER_TEMP/docs/dsh-account-monitor/." .
+          rm -f dsh-account-monitor-docs-update.zip .github/workflows/docs-import.yml
+          rmdir .github/workflows .github 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "docs: publish plain-language guides and shared-key scope"
+          git push origin HEAD:main
