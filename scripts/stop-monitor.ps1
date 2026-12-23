@@ -14,8 +14,8 @@ if (-not $process) {
   exit 0
 }
 if ($process.CommandLine -notmatch 'cli\.mjs') {
-  throw "PID $monitorPid does not look like DSH Account Monitor. Refusing to stop it."
+    throw "PID $monitorPid does not look like DSH Token Monitor. Refusing to stop it."
 }
 Stop-Process -Id $monitorPid -Force
 Remove-Item -LiteralPath $pidFile -Force -ErrorAction SilentlyContinue
-Write-Host "Stopped DSH Account Monitor (PID $monitorPid). Session logs were not changed."
+Write-Host "Stopped DSH Token Monitor (PID $monitorPid). Session logs were not changed."

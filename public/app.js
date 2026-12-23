@@ -1,8 +1,8 @@
-/* Account Monitor — dependency-free dashboard for local DSH telemetry. */
+/* DSH Token Monitor — dependency-free dashboard for local DSH telemetry. */
 const $ = (id) => document.getElementById(id)
 const HOUR = 3_600_000
 const DAY = 86_400_000
-const APP_VERSION = '2.0.0'
+const APP_VERSION = '2.1.0'
 const RANGE_KEYS = ['1h', 'today', '24h', '7d', 'all']
 const TOOLS_PREVIEW = 8
 const query = new URLSearchParams(location.search)
@@ -13,12 +13,12 @@ const storage = {
 
 const DICTS = {
   zh: {
-    docTitle: 'Account Monitor · DeepSeek Harness 用量与成本',
+    docTitle: 'DSH Token Monitor · DeepSeek Harness 用量与成本',
     skip: '跳到主要内容',
     refresh: '立即刷新', refreshing: '刷新中…', refreshed: '已重新扫描日志并刷新余额', refreshFailed: '刷新失败：{error}',
     live: '实时', connecting: '连接中…', disconnected: '连接断开 · 正在重试',
     switchTheme: '切换明暗主题', switchToLight: '切换到浅色主题', switchToDark: '切换到深色主题', switchLang: 'Switch to English',
-    eyebrow: '本机只读 · 零模型调用',
+    eyebrow: 'DSH TOKEN MONITOR · 本地只读',
     heroLead: '每一笔 token，', heroAccent: '都有迹可循。',
     heroSub: '本机发现 <strong>{sessions}</strong> 个会话 · 最近落盘 {lastEvent} · 最近扫描 {lastScan}{balanceNote}',
     balanceRecoverySuffix: ' · 余额接口待恢复', loadingHero: '正在读取本机 DSH 日志和当前 API 余额…', loadingCard: '正在加载…',
@@ -46,12 +46,12 @@ const DICTS = {
     agoNow: '刚刚', agoSeconds: '{n} 秒前', agoMinutes: '{n} 分钟前', agoHours: '{n} 小时前', agoDays: '{n} 天前', noValue: '—',
   },
   en: {
-    docTitle: 'Account Monitor · Usage & cost for DeepSeek Harness',
+    docTitle: 'DSH Token Monitor · Usage & cost for DeepSeek Harness',
     skip: 'Skip to main content',
     refresh: 'Refresh', refreshing: 'Refreshing…', refreshed: 'Logs rescanned and balance refreshed', refreshFailed: 'Refresh failed: {error}',
     live: 'Live', connecting: 'Connecting…', disconnected: 'Connection lost · retrying',
     switchTheme: 'Toggle color theme', switchToLight: 'Switch to light theme', switchToDark: 'Switch to dark theme', switchLang: '切换到中文',
-    eyebrow: 'LOCAL-FIRST OBSERVABILITY',
+    eyebrow: 'DSH TOKEN MONITOR · LOCAL-FIRST',
     heroLead: 'Every token, every tool call —', heroAccent: 'accounted for.',
     heroSub: '<strong>{sessions}</strong> local sessions · last event {lastEvent} · last scan {lastScan}{balanceNote}',
     balanceRecoverySuffix: ' · balance API recovering', loadingHero: 'Reading local DSH logs and current API balance…', loadingCard: 'Loading…',

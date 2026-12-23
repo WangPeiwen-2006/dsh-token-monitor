@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Account Monitor · 账号监控",
-    "description": "在 DSH 右侧栏查看本机 token 用量、DeepSeek 官方峰谷牌价估算、API 余额、工具调用明细和采集健康。纯只读、零模型调用、密钥不出本机；另附可独立打开的响应式仪表盘。"
+    "title": "DSH Token Monitor · Token 用量监控",
+    "description": "一眼看清 DeepSeek Harness 的本机 token 用量、缓存命中、上下文压缩、工具调用与峰谷费用估算。装在 DSH 右侧栏的本地只读看板，可选显示 API 余额；不调用模型、不上传对话，密钥不出本机。"
   }
 }

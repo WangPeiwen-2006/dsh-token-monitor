@@ -15,7 +15,7 @@ test('DSH bundle manifest and display resources describe the right-sidebar monit
   const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'))
   assert.equal(pkg.name, 'dsh-account-monitor')
   assert.equal(pkg.license, 'MIT')
-  assert.equal(pkg.version, '2.0.0')
+  assert.equal(pkg.version, '2.1.0')
   assert.equal(pkg.exports['.'], './index.js')
   assert.equal(pkg.exports['./client'], './client.js')
   assert.equal(pkg.exports['./icon'], './icon.svg')
@@ -215,7 +215,7 @@ test('client panel renders the real bundle against a snapshot without runtime er
   injectedMonitorState = snapshot
   const bodyOutput = slots.get('sidebar.right.pane.tab').component()
   const text = renderNode(bodyOutput)
-  assert.match(text, /Account Monitor/)
+  assert.match(text, /DSH Token Monitor/)
   assert.match(text, /Token 构成/)
   assert.match(text, /预估费用/)
   assert.match(text, /全部历史|缓存重读/)

@@ -1,6 +1,6 @@
-# What is Account Monitor? A plain-language introduction
+# What is DSH Token Monitor? A plain-language introduction
 
-> **In one sentence:** Account Monitor is a local, read-only usage dashboard for **DeepSeek Harness (DSH)**. It turns token usage, tool activity and estimated costs that DSH already records in local session logs into one clear Chinese/English dashboard.
+> **In one sentence:** DSH Token Monitor is a local, read-only usage dashboard for **DeepSeek Harness (DSH)**. It turns token usage, tool activity and estimated costs that DSH already records in local session logs into one clear Chinese/English dashboard.
 >
 > **It does not alter your API, proxy requests or call any model.**
 
@@ -18,7 +18,7 @@ When you use DeepSeek Harness for coding, agent workflows or tool calls, you may
 - Why does the provider balance not match a local estimate? What might this have cost?
 - If someone shared an API key with me, what is left on the key and how much did *my own* work use?
 
-DSH writes usage into local session logs, but reading raw event streams is not convenient. Account Monitor incrementally indexes those records and presents KPIs, charts, session/tool/model breakdowns, alerts and a searchable event view.
+DSH writes usage into local session logs, but reading raw event streams is not convenient. DSH Token Monitor incrementally indexes those records and presents KPIs, charts, session/tool/model breakdowns, alerts and a searchable event view.
 
 There are two front ends over the same engine:
 
@@ -29,7 +29,7 @@ There are two front ends over the same engine:
 
 Think of it as a reporting layer over an existing ledger, not a meter sitting inside API traffic:
 
-1. **Model responses come with usage metadata.** The serving API reports input/output tokens and cache read/write counts. Account Monitor does not guess token counts from text length.
+1. **Model responses come with usage metadata.** The serving API reports input/output tokens and cache read/write counts. DSH Token Monitor does not guess token counts from text length.
 2. **DSH persists that metadata in local session events.** The collector reads existing `session.v4.jsonl.zstd` logs under `%USERPROFILE%\.dsh\sessions` (or `sessions` beneath `DSH_HOME`) and incrementally scans about once per second by default.
 3. **Usage is normalized into four buckets.** It reads assistant messages (`assistant/message`) and context-compaction summaries (`compaction/summary`):
 
@@ -78,7 +78,7 @@ So the right question is **“What did I use in DSH on this machine, and where d
 ## 5. Why might my dashboard differ from official usage?
 
 - **Different scope.** The dashboard sees retained DSH logs on this machine. A provider account page can include other clients, machines, members, deleted sessions or older history.
-- **Compaction accounting.** DSH's built-in meter counts assistant usage only; Account Monitor also includes persisted compaction usage because compaction is another model call. The local totals can differ by that amount.
+- **Compaction accounting.** DSH's built-in meter counts assistant usage only; DSH Token Monitor also includes persisted compaction usage because compaction is another model call. The local totals can differ by that amount.
 - **Balance is not usage.** One is the wallet's current state; the other is a local historical total.
 - **Cost is an estimate.** Published rates, peak/off-peak windows, holidays, discounts, grants, billing rounding, retries and relay pricing may differ.
 - **Missing usage stays missing.** If a gateway does not record cache or usage fields, buckets can be zero or absent; nothing is invented.
@@ -101,4 +101,4 @@ npm run demo
 
 This starts a local dashboard with fictional sessions, balances and costs. If it is useful, follow the [English README](../README.md) to install the DSH sidebar plugin.
 
-If you find the project useful, share it with other DSH users, open an issue or leave a Star on [GitHub](https://github.com/WangPeiwen-2006/dsh-account-monitor).
+If you find the project useful, share it with other DSH users, open an issue or leave a Star on [GitHub](https://github.com/WangPeiwen-2006/dsh-token-monitor).

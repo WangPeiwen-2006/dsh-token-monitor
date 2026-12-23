@@ -1,26 +1,43 @@
-# Account Monitor for DeepSeek Harness
+# DSH Token Monitor
 
-<div align="center">
+### DeepSeek Harness 用量监控，一眼看懂每一笔 token。
 
-**每一笔 token，每一次工具调用，都有迹可循。**
+**一款本地读取、只读日志、零模型调用的 DeepSeek Harness（DSH）用量看板。** 它把散落在本机会话日志里的数据，整理成一张随时能看懂的仪表盘：**token 用量与四类构成、缓存命中率、上下文压缩开销、工具调用次数与耗时、模型回合、峰谷费用估算，以及当前 API 余额**。既能装进 DSH 右侧栏，也能在浏览器独立打开；支持中文 / 英文、浅色 / 深色，以及从宽屏到手机的响应式布局。
 
-**DeepSeek Harness（DSH）用量监控插件**：面向 DeepSeek 用户的本地优先、只读 token 用量、缓存命中、工具调用、成本估算与 API 余额看板。既是 DSH 右侧栏插件，也是可独立运行的响应式 Web 应用。
+**无需上传对话，不调用模型，不修改会话；API Key 不会出现在页面、日志或导出文件里。**
 
-[English](README.md) · [新用户：项目介绍与适用范围](docs/INTRO.zh-CN.md) · [数据来源与统计口径](docs/DATA-PROVENANCE.md) · [MIT 许可证](LICENSE)
+[![DSH sidebar plugin](https://img.shields.io/badge/DSH-sidebar%20plugin-0B7A5C?style=flat-square)](#安装为-dsh-插件)
+[![Local-first & read-only](https://img.shields.io/badge/local--first-read--only-2563EB?style=flat-square)](#先看这里数字代表什么)
+[![Zero model calls](https://img.shields.io/badge/model%20calls-zero-7C3AED?style=flat-square)](#先看这里数字代表什么)
+[![Bilingual UI](https://img.shields.io/badge/UI-中文%20%7C%20English-D97706?style=flat-square)](README.md#english)
+[![MIT License](https://img.shields.io/badge/license-MIT-475569?style=flat-square)](LICENSE)
 
-</div>
+[English](README.md) · [中文完整 README](README.zh-CN.md) · [新手指南：原理、共享 Key 与适用边界](docs/INTRO.zh-CN.md) · [数据来源与统计口径](docs/DATA-PROVENANCE.md)
 
-![Account Monitor 看板：浅色主题，合成演示数据](docs/assets/dashboard-light.png)
+![DSH Token Monitor 看板：中文、浅色主题，合成演示数据](docs/assets/dashboard-light.png)
 
-> 截图中的数值、会话、余额与事件均为 `npm run demo` 生成的虚构数据，不包含真实 API 密钥、真实余额或私人对话。
+> 截图中的会话、数值、余额和事件均由 `npm run demo` 生成，是虚构演示数据，不含真实 API Key、真实余额或私人对话。
 
-> **第一次使用，或者 API Key 是别人给你的？** 先读 [Account Monitor 是什么、为什么它能统计 token、哪些场景不适用](docs/INTRO.zh-CN.md)。记住一句话：**它只统计本机 DSH 日志，不接入服务商全账户账单，也不能把同一个共享 Key 的其他人用量按人拆账。** 余额来自该 Key 对应的钱包，不等于你的个人消费；费用是按牌价表估算的，不是官方扣费凭证。
+## 30 秒看懂：为什么值得装进 DSH？
 
-**适合搜索：** DeepSeek Harness 插件 / DSH token 用量统计 / 缓存重读与上下文压缩 / 会话与工具调用监控 / API 余额 / 峰谷价格估算 / 共享 API Key 本地看板。
+| 你想知道的事 | DSH Token Monitor 给你的答案 |
+| --- | --- |
+| **token 到底花在哪了？** | 把用量拆成缓存重读、未缓存输入、缓存写入和模型输出；同时列出助手消息与上下文压缩的消耗。 |
+| **为什么一聊久了就变贵？** | 查看每个会话的缓存命中率、上下文压缩、模型回合、工具次数与活跃时间，找出真正吃 token 的环节。 |
+| **这笔费用大概是多少？** | 按事件发生时间和可配置的峰谷牌价估算费用，并归因到模型、时段与会话；明确标注是估算，不是官方账单。 |
+| **工具调用稳不稳？** | 统计直接工具调用与 PTC 子调用，查看失败、未闭合、平均 / 最大耗时与返回文本量。 |
+| **共享 API Key 能统计我的用量吗？** | 能。只要你的 DSH 把 `usage` 写入本机日志，就能统计**你这台电脑上的 DSH 用量**，与 Key 归谁无关。 |
+| **需要上传对话或消耗 token 来监控吗？** | 不需要。只读本机日志、不调用模型、不改会话；所有内容仅在本机查看。API 余额查询是唯一的可选联网请求。 |
 
-## 为什么做这个项目
+**适合：** 在 Windows DSH Desktop 中使用自有 Key 或共享 Key 的用户、想审计 token 构成与工具调用的重度用户、需要中文 / 英文暗亮双主题看板的人。
 
-DSH 已经在本地会话日志中记录详细用量，但这些记录散落在多条事件流里，想看一段时间内的整体情况并不直观。Account Monitor 将它们整理成一个清晰、耐看的工作台：
+**先明确边界：** 它统计的是**本机仍保留的 DSH 会话日志**，不是 DeepSeek 账号全量账单；看不到其他客户端、其他电脑、其他成员或已删除会话的消耗。共享 Key 的余额可能是多人共用的钱包，不等于你的个人消费；费用是牌价估算，不是官方扣款。详见 [中文新手指南](docs/INTRO.zh-CN.md) 与 [数据口径](docs/DATA-PROVENANCE.md)。
+
+**适合搜索：** DeepSeek Harness 插件 / DSH Token Monitor / DSH 用量监控 / DeepSeek token 统计 / token 成本估算 / 缓存命中率 / 上下文压缩 / 工具调用监控 / API 余额看板 / 共享 API Key。
+
+## 为什么值得装进 DSH？
+
+DSH 已经在本地会话日志中记录详细用量，但这些记录散落在多条事件流里，想看一段时间内的整体情况并不直观。DSH Token Monitor 将它们整理成一个清晰、耐看的工作台：
 
 - **一眼看清用量** —— 未缓存输入、缓存重读、缓存写入、模型输出、助手消息、直接工具调用、模型回合、真实用户输入八项核心指标。
 - **透明的成本归因** —— 可配置峰谷时段与模型单价，按 token 类型展示估算成本，并明确说明它是估算，不是官方账单。
@@ -37,14 +54,14 @@ DSH 已经在本地会话日志中记录详细用量，但这些记录散落在�
 
 ## 先看这里：数字代表什么
 
-Account Monitor 是**本机日志观测工具**，不是服务商账单系统的连接器。
+DSH Token Monitor 是**本机日志观测工具**，不是服务商账单系统的连接器。
 
 - **tokens 与估算成本只来自本机现存 DSH 会话日志中的 usage 字段。** 总计 = 未缓存输入 + 缓存重读 + 缓存写入 + 模型输出，统计助手消息以及上下文压缩（compaction）落盘的用量，不猜测缺失记录。
-- **DSH 内置 token 统计只累计助手消息。** Account Monitor 额外纳入 `compaction/summary` 的落盘 usage，因为压缩同样消耗真实 token。因此两个本机数字可能相差一个 compaction 的量。
+- **DSH 内置 token 统计只累计助手消息。** DSH Token Monitor 额外纳入 `compaction/summary` 的落盘 usage，因为压缩同样消耗真实 token。因此两个本机数字可能相差一个 compaction 的量。
 - **它不是账户总用量，也不是官方账单。** 已从磁盘删除的会话、其他 profile 或机器、同一账号下其他客户端的用量、服务商侧调整，都无法从本机日志看到。DeepSeek 平台用量页与这里不同是正常的，不能据此断言任何一方“漏算”。
 - **成本是估算。** 按配置中的牌价、峰谷时段和 token 类型相乘得出；优惠、赠金、节假日、计费取整、重试或调价都可能使结果与官方费用不同。
 - **余额与用量是两回事。** 余额卡片显示官方接口返回的钱包余额，而不是由本地 tokens 推算。
-- **Key 是谁的，不改变本地 token 算法。** 即使 API Key 是别人共享给你的，只要你的 DSH 正常把 usage 写进本机日志，Account Monitor 就能统计**你这台电脑上的 DSH 用量**。它无法看到同一 Key 在其他客户端、其他电脑或别人手里的消耗；共享余额也可能包含他人消费。
+- **Key 是谁的，不改变本地 token 算法。** 即使 API Key 是别人共享给你的，只要你的 DSH 正常把 usage 写进本机日志，DSH Token Monitor 就能统计**你这台电脑上的 DSH 用量**。它无法看到同一 Key 在其他客户端、其他电脑或别人手里的消耗；共享余额也可能包含他人消费。
 
 界面在 KPI 上明确标注“本机日志累计 tokens”，在构成卡片下方与页脚解释上述口径。精确公式、核对方法和差异排查见 [docs/DATA-PROVENANCE.md](docs/DATA-PROVENANCE.md)。
 
@@ -83,12 +100,12 @@ Account Monitor 是**本机日志观测工具**，不是服务商账单系统的
 1. 克隆仓库：
 
    ```bash
-   git clone https://github.com/WangPeiwen-2006/dsh-account-monitor.git
-   cd dsh-account-monitor
+   git clone https://github.com/WangPeiwen-2006/dsh-token-monitor.git
+   cd dsh-token-monitor
    ```
 
-2. 在 DSH Desktop 的插件管理中使用本地/link bundle 安装方式选择克隆目录。当前桌面版会把该目录链接进 profile 的依赖与 bundle 列表；插件入口就是包根目录，清单通过 `cordis.patch.yml` 注入 Host 插件、右侧栏 Client、图标和双语文案。
-3. 启用 **Account Monitor**。在任意会话右侧栏顶部的“＋”菜单里打开它；也可以从插件管理页的插件卡片打开。如果从旧本地包升级且标签仍然打开，修复本地链接后重启一次 DSH。
+2. 在 DSH Desktop 的插件管理中使用本地/link bundle 安装方式选择克隆目录。当前桌面版会把该目录链接进 profile 的依赖与 bundle 列表；插件入口就是包根目录，清单通过 `cordis.patch.yml` 注入 Host 插件、右侧栏 Client、图标和双语文案。对外产品名已统一为 **DSH Token Monitor**；内部包 ID 仍是 `dsh-account-monitor`，用于兼容已安装的本地链接，无需重装。
+3. 启用 **DSH Token Monitor**。在任意会话右侧栏顶部的“＋”菜单里打开它；也可以从插件管理页的插件卡片打开。如果从旧本地包升级且标签仍然打开，修复本地链接后重启一次 DSH。
 4. Host 桥接默认连接 `http://127.0.0.1:18765`，需要时会用 DSH 自带的 Node 运行时拉起本地监控服务。独立看板也一直可以在这个地址访问。
 
 Host 桥接环境变量：

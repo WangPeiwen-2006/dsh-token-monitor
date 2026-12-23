@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Account Monitor",
-    "description": "See token usage, DeepSeek peak/off-peak cost estimates, API balance, tool insights, and collector health in the DSH right sidebar. Read-only, no model calls, and your API key never leaves this machine. Includes a responsive standalone dashboard."
+    "title": "DSH Token Monitor",
+    "description": "See every token clearly: local DeepSeek Harness usage, cache hits, context compaction, tool calls and peak/off-peak cost estimates in one polished dashboard. A read-only DSH sidebar plugin with an optional API balance card — no model calls, no conversation uploads, and your key never leaves this machine."
   }
 }

@@ -1,12 +1,12 @@
 # Data provenance and accuracy
 
-Account Monitor is designed to make its numbers inspectable. This page explains where each number comes from, what it includes, and what it cannot represent.
+DSH Token Monitor is designed to make its numbers inspectable. This page explains where each number comes from, what it includes, and what it cannot represent.
 
 ## 1. Three different totals
 
 | Source | What it covers | What it is useful for |
 | --- | --- | --- |
-| **Account Monitor — “Tokens in local logs”** | Every persisted usage record the collector can read in the configured local DSH sessions directory: assistant messages **and** context-compaction summaries | Understanding what this DSH installation has spent in tokens on the sessions still on disk |
+| **DSH Token Monitor — “Tokens in local logs”** | Every persisted usage record the collector can read in the configured local DSH sessions directory: assistant messages **and** context-compaction summaries | Understanding what this DSH installation has spent in tokens on the sessions still on disk |
 | **DSH built-in token meter** | Its persisted `tokenUsage` projection, which counts assistant-message usage only | Checking the assistant portion of local usage against DSH itself |
 | **DeepSeek platform account usage** | Provider-side account-wide usage and billing | The authoritative record for money owed or credits consumed across all clients |
 
@@ -31,15 +31,15 @@ The dashboard labels:
 - the assistant versus compaction split beneath it;
 - the explanatory text under the token-mix card and in the page footer.
 
-## 3. Why Account Monitor can differ from DSH's own number
+## 3. Why DSH Token Monitor can differ from DSH's own number
 
-DSH's built-in token projection aggregates assistant-message usage. Account Monitor adds usage persisted for `compaction/summary` events, because that is a real model call with recorded token counts.
+DSH's built-in token projection aggregates assistant-message usage. DSH Token Monitor adds usage persisted for `compaction/summary` events, because that is a real model call with recorded token counts.
 
 During development we reconciled the numbers against the installed DSH runtime on a live local profile:
 
 - DSH `0.3.0-rc.5` projected approximately **1.240 billion** assistant tokens at the time of sampling.
-- Account Monitor's assistant portion matched that projection up to ordinary live-write timing.
-- Account Monitor's total was larger by the persisted compaction usage (about **2.36 million** at that sample).
+- DSH Token Monitor's assistant portion matched that projection up to ordinary live-write timing.
+- DSH Token Monitor's total was larger by the persisted compaction usage (about **2.36 million** at that sample).
 - No assistant or compaction usage records were missing from the monitor's ingest at that check. A previous apparent difference was caused by comparing the monitor's “all history” total with a much smaller, differently scoped total during a live session.
 
 The exact values change continuously while a session is active, so treat these as an explanation of the reconciliation, not fixed statistics. You can repeat the comparison with the installed DSH token-usage projection and the monitor's local API.
@@ -53,7 +53,7 @@ If the DeepSeek platform shows a larger cumulative total than this dashboard, pl
 - provider-side usage that has no matching local DSH session record;
 - a different time window or whether today's ongoing requests are included.
 
-These are explanations, not accusations of an error in either number. Account Monitor intentionally says **local logs** and does not present its total as an account-wide audit. To reconcile with the provider page, use the provider's per-request or per-day usage ledger if available and compare the same time window and scope.
+These are explanations, not accusations of an error in either number. DSH Token Monitor intentionally says **local logs** and does not present its total as an account-wide audit. To reconcile with the provider page, use the provider's per-request or per-day usage ledger if available and compare the same time window and scope.
 
 ## 5. Cost estimate
 
@@ -108,9 +108,9 @@ For your own screenshots, prefer the demo; otherwise review the image for privat
 
 ## 9. Verification checklist for a discrepancy report
 
-1. State OS, DSH version and Account Monitor version.
+1. State OS, DSH version and DSH Token Monitor version.
 2. Use the same range on both dashboards (for example all history) and refresh both.
-3. In Account Monitor, note assistant, compaction and total separately.
-4. Compare Account Monitor's assistant portion with DSH's local projection.
+3. In DSH Token Monitor, note assistant, compaction and total separately.
+4. Compare DSH Token Monitor's assistant portion with DSH's local projection.
 5. Compare the local total with the provider page only after acknowledging the scope differences in section 4.
 6. Share counts with redacted screenshots or synthetic data; never share API keys, databases or raw session logs publicly.

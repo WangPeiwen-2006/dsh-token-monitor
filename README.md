@@ -1,26 +1,49 @@
-# Account Monitor for DeepSeek Harness
+# DSH Token Monitor
 
-<div align="center">
+### DeepSeek Harness 用量监控，一眼看懂每一笔 token。
 
-**Every token, every tool call — accounted for.**
+**一款本地读取、只读日志、零模型调用的 DeepSeek Harness（DSH）用量看板。** 它把散落在本机会话日志里的数据，整理成一张随时能看懂的仪表盘：**token 用量与四类构成、缓存命中率、上下文压缩开销、工具调用次数与耗时、模型回合、峰谷费用估算，以及当前 API 余额**。既能装进 DSH 右侧栏，也能在浏览器独立打开；支持中文 / 英文、浅色 / 深色，以及从宽屏到手机的响应式布局。
 
-**A local-first, read-only token usage, cache, tool-call, cost-estimate and API-balance dashboard for DeepSeek Harness (DSH)** — delivered as a DSH sidebar plugin **and** a standalone responsive web app.
+**无需上传对话，不调用模型，不修改会话；API Key 不会出现在页面、日志或导出文件里。**
 
-[中文说明](README.zh-CN.md) · [New here? Read the introduction and scope](docs/INTRO.md) · [Data & accuracy notes](docs/DATA-PROVENANCE.md) · [MIT License](LICENSE)
+[![DSH sidebar plugin](https://img.shields.io/badge/DSH-sidebar%20plugin-0B7A5C?style=flat-square)](#安装为-dsh-插件)
+[![Local-first & read-only](https://img.shields.io/badge/local--first-read--only-2563EB?style=flat-square)](#先看这里数字代表什么)
+[![Zero model calls](https://img.shields.io/badge/model%20calls-zero-7C3AED?style=flat-square)](#先看这里数字代表什么)
+[![Bilingual UI](https://img.shields.io/badge/UI-中文%20%7C%20English-D97706?style=flat-square)](#english)
+[![MIT License](https://img.shields.io/badge/license-MIT-475569?style=flat-square)](LICENSE)
 
-</div>
+[中文完整说明](README.zh-CN.md) · [新手指南：原理、共享 Key 与适用边界](docs/INTRO.zh-CN.md) · [数据来源与统计口径](docs/DATA-PROVENANCE.md) · [English overview ↓](#english)
 
-![Account Monitor dashboard — light theme, synthetic demo data](docs/assets/dashboard-light.png)
+![DSH Token Monitor 看板：中文、浅色主题，合成演示数据](docs/assets/dashboard-light.png)
 
-> All numbers, sessions, balances and events in the screenshots are synthetic demo data produced by `npm run demo`. No real API key, real balance or private conversation is shown.
+> 截图中的会话、数值、余额和事件均由 `npm run demo` 生成，是虚构演示数据，不含真实 API Key、真实余额或私人对话。
 
-> **First time here, or using an API key someone shared with you?** Read [what Account Monitor is, how the token accounting works, and where it does not apply](docs/INTRO.md). In short: it reads **local DSH logs only**; it is not a provider account-wide ledger, and it cannot split one shared key's usage per person. Balance is the wallet attached to that key, not your personal spend; cost is a price-table estimate, not an official charge.
+## 30 秒看懂：为什么值得装进 DSH？
 
-**Useful search terms:** DeepSeek Harness plugin, DSH token usage monitor, cache read and context compaction, session and tool-call analytics, API balance dashboard, peak/off-peak cost estimator, shared API key local observability.
+| 你想知道的事 | DSH Token Monitor 给你的答案 |
+| --- | --- |
+| **token 到底花在哪了？** | 把用量拆成缓存重读、未缓存输入、缓存写入和模型输出；同时列出助手消息与上下文压缩的消耗。 |
+| **为什么一聊久了就变贵？** | 查看每个会话的缓存命中率、上下文压缩、模型回合、工具次数与活跃时间，找出真正吃 token 的环节。 |
+| **这笔费用大概是多少？** | 按事件发生时间和可配置的峰谷牌价估算费用，并归因到模型、时段与会话；明确标注是估算，不是官方账单。 |
+| **工具调用稳不稳？** | 统计直接工具调用与 PTC 子调用，查看失败、未闭合、平均 / 最大耗时与返回文本量。 |
+| **共享 API Key 能统计我的用量吗？** | 能。只要你的 DSH 把 `usage` 写入本机日志，就能统计**你这台电脑上的 DSH 用量**，与 Key 归谁无关。 |
+| **需要上传对话或消耗 token 来监控吗？** | 不需要。只读本机日志、不调用模型、不改会话；所有内容仅在本机查看。API 余额查询是唯一的可选联网请求。 |
 
-## Why Account Monitor?
+**适合：** 在 Windows DSH Desktop 中使用自有 Key 或共享 Key 的用户、想审计 token 构成与工具调用的重度用户、需要中文 / 英文暗亮双主题看板的人。
 
-DSH already records detailed usage in local session logs, but those records are spread across event streams and are not easy to inspect over time. Account Monitor turns them into one calm, glanceable workspace:
+**先明确边界：** 它统计的是**本机仍保留的 DSH 会话日志**，不是 DeepSeek 账号全量账单；看不到其他客户端、其他电脑、其他成员或已删除会话的消耗。共享 Key 的余额可能是多人共用的钱包，不等于你的个人消费；费用是牌价估算，不是官方扣款。详见 [中文新手指南](docs/INTRO.zh-CN.md) 与 [数据口径](docs/DATA-PROVENANCE.md)。
+
+**适合搜索：** DeepSeek Harness 插件 / DSH Token Monitor / DSH 用量监控 / DeepSeek token 统计 / token 成本估算 / 缓存命中率 / 上下文压缩 / 工具调用监控 / API 余额看板 / 共享 API Key。
+
+<a id="english"></a>
+
+## English
+
+**DSH Token Monitor turns DeepSeek Harness's local session logs into one glanceable usage dashboard.** See token composition, cache-hit efficiency, context-compaction spend, tool calls and latency, model turns, peak/off-peak cost estimates and the optional API balance. Use it in the DSH sidebar or standalone in the browser — bilingual, light/dark and responsive. It is local-first and read-only: no conversation uploads, no model calls, no session edits, and no API keys in the UI, logs or exports. Read the [plain-language guide](docs/INTRO.md) for how counting works and where the numbers stop applying.
+
+## Why DSH Token Monitor?
+
+DSH already records detailed usage in local session logs, but those records are spread across event streams and are not easy to inspect over time. DSH Token Monitor turns them into one calm, glanceable workspace:
 
 - **Usage at a glance** — uncached input, cache reads, cache writes, output, assistant messages, direct tools, turns and user messages across eight KPI cards.
 - **Transparent cost attribution** — configurable peak/off-peak price table, per-token cost breakdown, per-model/per-period attribution, clearly labelled as an estimate rather than an invoice.
@@ -37,14 +60,14 @@ DSH already records detailed usage in local session logs, but those records are 
 
 ## Read this first: what the numbers mean
 
-Account Monitor is a **local log observatory**, not a connection to your provider's billing ledger.
+DSH Token Monitor is a **local log observatory**, not a connection to your provider's billing ledger.
 
 - **Tokens and cost come only from usage fields in DSH session logs still present on this machine.** The total is `uncached input + cache reads + cache writes + output` across assistant messages **and context compaction**, each counted from persisted usage.
-- **DSH's own built-in token meter counts assistant messages only.** Account Monitor also includes persisted `compaction/summary` usage because those calls consume real tokens. This is why the two local totals can differ by the compaction amount.
+- **DSH's own built-in token meter counts assistant messages only.** DSH Token Monitor also includes persisted `compaction/summary` usage because those calls consume real tokens. This is why the two local totals can differ by the compaction amount.
 - **It is not an account-wide total and not an official bill.** Sessions deleted from disk, other DSH profiles or machines, other clients using the same DeepSeek account, and provider-side adjustments cannot be seen in local logs. The DeepSeek platform usage page may therefore show a different total.
 - **Cost is an estimate.** It multiplies recorded tokens by the price table in config, including peak/off-peak periods. Discounts, grants, holidays, retries billed differently, rounding and price-table changes are not guaranteed to match the provider invoice.
 - **Balance is different from usage.** The optional balance card calls the official API and shows the provider's current account balance; it is not derived from local tokens.
-- **Key ownership does not change local token accounting.** If someone shared a key with you and your DSH persists usage locally, Account Monitor can still summarize *your DSH usage on this machine*. It cannot see consumption by other clients, other computers or other people using the same key, and a shared balance may include their spending.
+- **Key ownership does not change local token accounting.** If someone shared a key with you and your DSH persists usage locally, DSH Token Monitor can still summarize *your DSH usage on this machine*. It cannot see consumption by other clients, other computers or other people using the same key, and a shared balance may include their spending.
 
 The dashboard says this in its KPI label (“Tokens in local logs”), card description and footer. See [docs/DATA-PROVENANCE.md](docs/DATA-PROVENANCE.md) for the precise formulas and cross-check method.
 
@@ -84,12 +107,12 @@ Compatibility notes:
 1. Clone the repository:
 
    ```bash
-   git clone https://github.com/WangPeiwen-2006/dsh-account-monitor.git
-   cd dsh-account-monitor
+   git clone https://github.com/WangPeiwen-2006/dsh-token-monitor.git
+   cd dsh-token-monitor
    ```
 
-2. In DSH Desktop, open the plugin manager and install the cloned folder as a **local/link bundle** (in current desktop builds, the local bundle installer links the directory into the active profile and adds it to the bundle list). The package entry point is the folder itself; its manifest contributes `cordis.patch.yml`, the host plugin, the web client, icon and locale.
-3. Enable **Account Monitor**. Open it from the right sidebar “+” menu. The panel can also be opened by tapping its plugin card. If it was already open before upgrading from an older local package name, restart DSH once after the link is updated.
+2. In DSH Desktop, open the plugin manager and install the cloned folder as a **local/link bundle** (in current desktop builds, the local bundle installer links the directory into the active profile and adds it to the bundle list). The package entry point is the folder itself; its manifest contributes `cordis.patch.yml`, the host plugin, the web client, icon and locale. The internal package ID remains `dsh-account-monitor` for upgrade compatibility, while the product name shown in DSH is **DSH Token Monitor**.
+3. Enable **DSH Token Monitor**. Open it from the right sidebar “+” menu. The panel can also be opened by tapping its plugin card. If it was already open before upgrading from an older local package name, restart DSH once after the link is updated.
 4. The plugin looks for the local monitor service at `http://127.0.0.1:18765` and normally starts it on demand using DSH's bundled Node runtime. The dashboard remains available standalone at that address.
 
 Environment overrides for the host bridge:

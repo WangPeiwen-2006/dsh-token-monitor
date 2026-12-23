@@ -1,5 +1,5 @@
 /**
- * DSH Host half of the account monitor plugin.
+ * DSH Host half of the DSH Token Monitor plugin.
  *
  * It exposes a narrow same-origin JSON bridge for the right-sidebar Client,
  * and starts the independent local monitor process if it is not already up.

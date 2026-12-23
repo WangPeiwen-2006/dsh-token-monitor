@@ -16,10 +16,10 @@ window.__ModuleLoader__.load({
 
     const DICTS = {
       zh: {
-        tabTitle: '账号监控',
-        guideDescription: '全历史 tokens、预估价格、余额与工具明细',
-        heading: 'Account Monitor',
-        brandTagline: 'DeepSeek Harness 用量与成本中心',
+        tabTitle: 'Token 监控',
+        guideDescription: 'Token 用量、缓存、工具与费用，一张看板看清',
+        heading: 'DSH Token Monitor',
+        brandTagline: 'DeepSeek Harness token 用量与成本中心',
         tokensBreakdown: 'Token 构成',
         live: '实时',
         offline: '离线',
@@ -102,9 +102,9 @@ window.__ModuleLoader__.load({
         balanceCNY: '人民币',
       },
       en: {
-        tabTitle: 'Account monitor',
-        guideDescription: 'All-history tokens, estimated cost, balance and tool details',
-        heading: 'Account Monitor',
+        tabTitle: 'Token Monitor',
+        guideDescription: 'Token usage, cache, tools & cost — one clear dashboard',
+        heading: 'DSH Token Monitor',
         brandTagline: 'Usage & cost center for DeepSeek Harness',
         tokensBreakdown: 'Token composition',
         live: 'Live',
@@ -892,7 +892,7 @@ window.__ModuleLoader__.load({
                 if (tab.kind === TAB_KIND) ctx.sidebarRight.closeIn(sessionId, tab.id)
               }
             } catch (error) {
-              console.warn('Account monitor: startup tab cleanup failed', error)
+      console.warn('DSH Token Monitor: startup tab cleanup failed', error)
             }
           },
         }))))

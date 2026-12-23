@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Account Monitor — zero-dependency synthetic demo.
+ * DSH Token Monitor — zero-dependency synthetic demo.
  *
  *   node scripts/demo.mjs [--port 18766] [--no-open]
  *
@@ -173,7 +173,7 @@ async function main() {
   server.on('error', (error) => { console.error(`演示启动失败：${error.message}`); process.exitCode = 1 })
   server.listen(port, host, () => {
     const url = `http://${host}:${port}/?range=all&lang=zh`
-    console.log(`Account Monitor 合成演示：${url}`)
+  console.log(`DSH Token Monitor 合成演示：${url}`)
     console.log('所有数字、会话与事件均为虚构样本；不读取真实日志、凭据或网络。Ctrl+C 停止。')
     if (!args.includes('--no-open')) {
       const command = process.platform === 'win32' ? 'cmd' : process.platform === 'darwin' ? 'open' : 'xdg-open'

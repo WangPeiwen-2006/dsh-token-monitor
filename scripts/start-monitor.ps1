@@ -35,7 +35,7 @@ if ($Detach) {
   $quotedArgs = $argsList | ForEach-Object { if ($_ -match '\s') { '"' + $_ + '"' } else { $_ } }
   $process = Start-Process -FilePath $node -ArgumentList $quotedArgs -WorkingDirectory $root `
     -WindowStyle Hidden -RedirectStandardOutput $stdout -RedirectStandardError $stderr -PassThru
-  Write-Host "DSH Account Monitor started in background. PID=$($process.Id)"
+Write-Host "DSH Token Monitor started in background. PID=$($process.Id)"
   Write-Host "Log: $stdout"
   Write-Host "Open the URL printed in the log (default port 18765; config.json may override it)."
 } else {
